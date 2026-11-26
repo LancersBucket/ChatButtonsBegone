@@ -387,7 +387,7 @@ const config = {
                     ],
                     getRules: (v, s, m) => {
                         // DM List
-                        const dm = { selector: '[class^="channel_"] div[class^="subText"]:has(> .{0} > span > .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
+                        const dm = { selector: '[class^="channel_"] div[class^="subText"]:has(> .{0} > .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
                         // Member List
                         const member = { selector: '[class^="memberInner"] .{0}:has(.{1} .{1} > .{2})', mods: [ m.memberlistStatus, 'subText', m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
                         if (v === 'dmlist') return [ dm ];
