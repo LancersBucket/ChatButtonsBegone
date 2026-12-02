@@ -365,7 +365,7 @@ const config = {
                     ],
                     getRules: (v, s, m) => {
                         // DM List
-                        const dm = { selector: 'div[class^="subText"]:has(> .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.dmlistStatus, 'activityStatusText' ] };
+                        const dm = { selector: '[class^="channel_"] div[class^="subText"]:has(> .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.dmlistStatus, 'activityStatusText' ] };
                         // Member List
                         const member = { selector: '.{0}:has(> .{1} > .{2})', mods: [ m.memberlistStatus, 'subText', m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
                         if (v === 'dmlist') return [ dm ];
@@ -387,7 +387,7 @@ const config = {
                     ],
                     getRules: (v, s, m) => {
                         // DM List
-                        const dm = { selector: '[class^="channel_"] div[class^="subText"]:has(> .{0} > .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
+                        const dm = { selector: '[class^="channel_"] div[class^="subText"]:has(> .{0} > .{1})', mods: [ m.dmStatus, 'textXs', m.dmStatus, 'activityContainer' ] };
                         // Member List
                         const member = { selector: '[class^="memberInner"] .{0}:has(.{1} .{1} > .{2})', mods: [ m.memberlistStatus, 'subText', m.dmStatus, 'textXs', m.memberStatusText, 'truncated' ] };
                         if (v === 'dmlist') return [ dm ];
