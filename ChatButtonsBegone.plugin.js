@@ -583,6 +583,13 @@ const config = {
                 },
                 {
                     type: 'switch',
+                    id: 'serverHub',
+                    name: 'Remove Server Hub Button',
+                    note: 'Removes the Server Hub button from the channel list.',
+                    getRules: (v, s, m) => { if (v) return [ { selector: '#channels li:has(> div > [data-list-item-id*="guild-space-tab"])' } ]; },
+                },
+                {
+                    type: 'switch',
                     id: 'inviteButton',
                     name: 'Remove Invite Button',
                     note: 'Removes the invite button when hovering over channel list entries.',
@@ -972,7 +979,7 @@ const config = {
                             { selector: '.{0} .{1}', mods: [ m.vcSmallAvatar, 'userSmall', m.containerChiplet, 'chipletParent' ] },
                             // Friends List
                             { selector: '.{0}.{1}', mods: [ m.clanTagFriendsList, 'chipletContainerInner', m.clanTagFriendsList, 'noTooltip' ] },
-                            // Server Settings -> Server Members
+                            // Server Admin Member List
                             { selector: '.{0} + .{1}', mods: [ m.clanTagServerMemberList, 'memberNameText', m.clanTagServerMemberList, 'memberClanTag' ]}
                         ];
                         const profile = [
