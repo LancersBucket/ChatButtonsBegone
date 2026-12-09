@@ -771,6 +771,13 @@ const config = {
                         else if (v === 'rtcPingStatus') return [ { selector: '.{0}', mods: [ m.vcRTCWrapper, 'clickablePing' ] }, { selector: '.{0} > div[role="button"]', mods: [ m.vcRTCWrapper, 'labelWrapper' ] } ];
                     },
                 },
+                {
+                    type: 'switch',
+                    id: 'voiceVibeButton',
+                    name: 'Remove Set Vibe',
+                    note: 'Removes the Set Vibe button from VCs.',
+                    getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.vcVibeButton, 'mainContainer' ] } ]; },
+                },
             ],
         },
         {
@@ -1838,6 +1845,7 @@ module.exports = class ChatButtonsBegone {
                 { name: 'vcInviteToVoice', filter: this.api.Webpack.Filters.byKeys('animation', 'clickable') }, // VC Server Channel Invite to Voice
                 { name: 'vcOnCallInvite', filter: this.api.Webpack.Filters.byKeys('root','videoControls') }, // VC On-Call Invite to Voice
                 { name: 'vcSetCustomStatus', filter: this.api.Webpack.Filters.byKeys('subtitle', 'linkBottom') }, // VC Server Channel Custom Status
+                { name: 'vcVibeButton', filter: this.api.Webpack.Filters.byKeys('setVibeButton', 'buttonWrapper') }, // VC Server Channel Vibe Button
 
                 // Title Bar //
                 { name: 'vcRTCWrapper', filter: this.api.Webpack.Filters.byKeys('rtcConnectionStatusWrapper') }, // VC Ping/Status Indicator/Wrapper
