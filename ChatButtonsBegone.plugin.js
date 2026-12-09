@@ -1513,6 +1513,13 @@ const config = {
                     note: 'Removes the "Add Super Reaction" button from React popup.',
                     getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.superReaction, 'burstReactionTooltipPrompt' ] } ]; },
                 },
+                {
+                    type: 'switch',
+                    id: 'clipsDropdownActivitySection',
+                    name: 'Remove Clips dropdown from Game Activity Section',
+                    note: 'Removes the Clips dropdown from the Game Activity section.',
+                    getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.clipsToggle, 'clipsModeContainer' ] } ]; },
+                },
             ],
         },
         {
@@ -1890,6 +1897,7 @@ module.exports = class ChatButtonsBegone {
                 { name: 'threadSuggestion', filter: this.api.Webpack.Filters.byKeys('threadSuggestionBar') }, // Thread Suggestions
                 { name: 'superReaction', filter: this.api.Webpack.Filters.byKeys('reactionTooltip', 'burstReactionTooltipPrompt') }, // Super Reactions
                 { name: 'perServerEditProfile', filter: this.api.Webpack.Filters.byKeys('editingPanelEnabled', 'editingPanelExpanded') }, // Per-Server Edit Profile Popup (sidebar)
+                { name: 'clipsToggle', filter: this.api.Webpack.Filters.byKeys('clipsModeContainer', 'clipsModeRow') }, // Clips Game Activity Area Toggle
             )
         }
 

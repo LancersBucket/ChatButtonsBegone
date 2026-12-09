@@ -1,5 +1,8 @@
 # Changelog
 ## v5.0.6
+### Added
+- Option to remove Clips dropdown from game activity section [Miscellaneous]
+
 ### Fixed
 - Clan Tag now removes Clan Tags in Server Settings Member List when 'Remove in Member List' or 'Remove' is selected
 - Clan Tag now removes Clan Tags in Server Mod View when 'Remove in Profile' or 'Remove' is selected
