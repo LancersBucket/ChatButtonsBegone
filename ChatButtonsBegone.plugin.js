@@ -22,7 +22,7 @@ class Styler {
      */
     async add(selector, ...modules) {
         let mods = [];
-        for (let i = 0; i < modules.length; i+=2) {
+        for (let i = 0; i < modules.length; i += 2) {
             const result = await modules[i];
             if (typeof result[modules[i+1]] !== 'string') {
                 this.api.UI.showToast('ChatButtonsBegone detected an invalid webpack. Check the console for more information.', { type: 'warning', timeout: '5000' });
@@ -49,7 +49,7 @@ class Styler {
      */
     async patch(cssPatch, selector, ...modules) {
         let mods = [];
-        for (let i = 0; i < modules.length; i+=2) {
+        for (let i = 0; i < modules.length; i += 2) {
             const result = await modules[i];
             mods.push(result[modules[i+1]].trim().replace(' ', '.'));
         }
