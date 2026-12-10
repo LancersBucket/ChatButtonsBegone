@@ -2,7 +2,7 @@
  * @name ChatButtonsBegone
  * @author TheLastBucket, Zacam
  * @description Remove annoying stuff from your Discord client.
- * @version 5.0.6
+ * @version 5.1.0
  * @website https://github.com/LancersBucket/ChatButtonsBegone
  * @source https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/ChatButtonsBegone.plugin.js
  */
@@ -102,7 +102,7 @@ const config = {
     info: {
         github: 'https://github.com/LancersBucket/ChatButtonsBegone',
         changelog_url: 'https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/CHANGELOG.md',
-        version: '5.0.6',
+        version: '5.1.0',
     },
     defaultConfig: [
         {
@@ -1658,7 +1658,7 @@ module.exports = class ChatButtonsBegone {
             if (changelog.length > 0) {
                 this.api.UI.showChangelogModal({
                     title: `What's new in ChatButtonsBegone v${config.info.version}?`,
-                    blurb: `Did something break in this update? Do you want a new feature? Let us know at: ${config.info.github}/issues`,
+                    blurb: `Did something break in this update? Do you want a new feature? Let us know at [ChatButtonsBegone's Github Page](${config.info.github}/issues) or by going to the bottom of the settings menu.`,
                     changes: changelog,
                     footer: this.api.React.createElement('div'),
                 })

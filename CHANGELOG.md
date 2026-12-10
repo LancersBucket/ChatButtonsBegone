@@ -1,13 +1,17 @@
 # Changelog
-## v5.0.6
+## v5.1.0
 ### Added
 - Option to remove Clips dropdown from game activity section [Miscellaneous]
+- Option to remove "Server Hub" from server channel list [Servers and Channels]
+- Option to remove Vibe button from server VC list [Voice]
 
 ### Fixed
 - Clan Tag now removes Clan Tags in Server Settings Member List when 'Remove in Member List' or 'Remove' is selected
 - Clan Tag now removes Clan Tags in Server Mod View when 'Remove in Profile' or 'Remove' is selected
+- User Status not removing properly
+- Remove Chat/Typing Now Gradient not removing properly
 
-## v5.0.5
+## v5.0.5 - November 11th, 2026
 ### Added
 - Remove Avatar Hover Tooltip [Profile Customizations]
 - Remove Server List Scroll Bar [Servers & Channels]
@@ -17,11 +21,11 @@
 - Fix vcOnCallInvite webpack
 - Fix botTags not applying
 
-## v5.0.4
+## v5.0.4 - October 23rd, 2026
 ### Fixed
 - Plugin crash on update.
 
-## v5.0.3
+## v5.0.3 - October 23rd, 2026
 ### Added
 - Remove Nitro Advertising:
     - Now removes per-server edit profile sidebar for users without Nitro
@@ -42,7 +46,7 @@
 - Option to remove Bookmark Button from the title bar
     - This option has been defunct for a while since it got merged into the inbox
 
-## v5.0.2
+## v5.0.2 - October 9th, 2026
 ### Added
 - Option to remove "Add Super Reations" on reaction popup [Miscellaneous]
 - Option to remove Orbs from profile status menu [Profile Customizations]
