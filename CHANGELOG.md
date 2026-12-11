@@ -1,4 +1,8 @@
 # Changelog
+## v5.1.1
+### Added
+- Option to remove Channel Tabs (and Add Channel Button) from Titlebar [Title and Toolbar]
+
 ## v5.1.0
 ### Added
 - Option to remove Clips dropdown from game activity section [Miscellaneous]

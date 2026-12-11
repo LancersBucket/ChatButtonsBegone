@@ -2,7 +2,7 @@
  * @name ChatButtonsBegone
  * @author TheLastBucket, Zacam
  * @description Remove annoying stuff from your Discord client.
- * @version 5.1.0
+ * @version 5.1.1
  * @website https://github.com/LancersBucket/ChatButtonsBegone
  * @source https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/ChatButtonsBegone.plugin.js
  */
@@ -102,7 +102,7 @@ const config = {
     info: {
         github: 'https://github.com/LancersBucket/ChatButtonsBegone',
         changelog_url: 'https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/CHANGELOG.md',
-        version: '5.1.0',
+        version: '5.1.1',
     },
     defaultConfig: [
         {
@@ -793,6 +793,13 @@ const config = {
                     name: 'Remove Navigation Buttons',
                     note: 'Removes the forward/back navigation buttons from the top left of the title bar.',
                     getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.backForwardButtons, 'backForwardButtons' ] } ]; },
+                },
+                {
+                    type: 'switch',
+                    id: 'navChannels',
+                    name: 'Remove Channel Tabs',
+                    note: 'Removes the Channel Tabs (and Add Channel) from the title bar.',
+                    getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.channelTab, 'tabBar' ] } ]; },
                 },
                 {
                     type: 'switch',
@@ -1846,10 +1853,11 @@ module.exports = class ChatButtonsBegone {
                 { name: 'vcOnCallInvite', filter: this.api.Webpack.Filters.byKeys('root','videoControls') }, // VC On-Call Invite to Voice
                 { name: 'vcSetCustomStatus', filter: this.api.Webpack.Filters.byKeys('subtitle', 'linkBottom') }, // VC Server Channel Custom Status
                 { name: 'vcVibeButton', filter: this.api.Webpack.Filters.byKeys('setVibeButton', 'buttonWrapper') }, // VC Server Channel Vibe Button
+                { name: 'vcRTCWrapper', filter: this.api.Webpack.Filters.byKeys('rtcConnectionStatusWrapper') }, // VC Ping/Status Indicator/Wrapper
 
                 // Title Bar //
-                { name: 'vcRTCWrapper', filter: this.api.Webpack.Filters.byKeys('rtcConnectionStatusWrapper') }, // VC Ping/Status Indicator/Wrapper
                 { name: 'backForwardButtons', filter: this.api.Webpack.Filters.byKeys('backForwardButtons') }, // Back/Forward Buttons
+                { name: 'channelTab', filter: this.api.Webpack.Filters.byKeys('tabBar', 'newTabButton') }, // Back/Forward Buttons
                 { name: 'titleBarTrailing', filter: this.api.Webpack.Filters.byKeys('trailing', 'title') }, // Title Buttons
                 { name: 'upperToolbar', filter: this.api.Webpack.Filters.byKeys('upperContainer', 'toolbar', 'iconWrapper') }, // Toolbar Buttons
 
