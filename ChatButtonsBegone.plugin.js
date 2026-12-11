@@ -799,7 +799,19 @@ const config = {
                     id: 'navChannels',
                     name: 'Remove Channel Tabs',
                     note: 'Removes the Channel Tabs (and Add Channel) from the title bar.',
-                    getRules: (v, s, m) => { if (v) return [ { selector: '.{0}', mods: [ m.channelTab, 'tabBar' ] } ]; },
+                    getRules: (v, s, m) => { if (v) {
+                        return [
+                            { selector: '.{0}', mods: [ m.channelTab, 'tabBar' ] },
+                            // Patch out the resizing of the Leading, Title, Trailing to accomodate Channel Tabs
+                            {
+                                type: 'patch',
+                                selector: ':root',
+                                content: `--custom-app-top-bar-height: 32px;`,
+                                mods: [],
+                            }
+                        ];
+                    }
+                    },
                 },
                 {
                     type: 'switch',
@@ -1235,7 +1247,7 @@ const config = {
                             }
                         ];
                     }
-                },
+                    },
                 },
                 {
                     type: 'switch',
