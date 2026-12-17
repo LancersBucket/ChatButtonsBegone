@@ -2,7 +2,7 @@
  * @name ChatButtonsBegone
  * @author TheLastBucket, Zacam
  * @description Remove annoying stuff from your Discord client.
- * @version 5.1.0
+ * @version 5.1.1
  * @website https://github.com/LancersBucket/ChatButtonsBegone
  * @source https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/ChatButtonsBegone.plugin.js
  */
@@ -102,7 +102,7 @@ const config = {
     info: {
         github: 'https://github.com/LancersBucket/ChatButtonsBegone',
         changelog_url: 'https://raw.githubusercontent.com/LancersBucket/ChatButtonsBegone/refs/heads/main/CHANGELOG.md',
-        version: '5.1.0',
+        version: '5.1.1',
     },
     defaultConfig: [
         {
@@ -796,6 +796,25 @@ const config = {
                 },
                 {
                     type: 'switch',
+                    id: 'navChannels',
+                    name: 'Remove Channel Tabs',
+                    note: 'Removes the Channel Tabs (and Add Channel) from the title bar.',
+                    getRules: (v, s, m) => { if (v) {
+                        return [
+                            { selector: '.{0}', mods: [ m.channelTab, 'tabBar' ] },
+                            // Patch out the resizing of the Leading, Title, Trailing to accomodate Channel Tabs
+                            {
+                                type: 'patch',
+                                selector: ':root',
+                                content: `--custom-app-top-bar-height: 32px;`,
+                                mods: [],
+                            }
+                        ];
+                    }
+                    },
+                },
+                {
+                    type: 'switch',
                     id: 'locator',
                     name: 'Remove Title Bar Text',
                     note: 'Removes the "locator" text in the title bar that shows the current server/DM (also removes the image).',
@@ -1228,7 +1247,7 @@ const config = {
                             }
                         ];
                     }
-                },
+                    },
                 },
                 {
                     type: 'switch',
@@ -1295,6 +1314,29 @@ const config = {
             collapsible: true,
             shown: false,
             settings: [
+                {
+                    type: 'checkbox',
+                    id: 'testSetting',
+                    name: 'Test Multi Checkbox Settings',
+                    note: 'This is a test of the new multi checkbox setting',
+                    options: [
+                        { id: 'dms', label: 'DMs', checked: false },
+                        { id: 'servers', label: 'Servers', checked: false },
+                        { id: 'profiles', label: 'Profiles', checked: false },
+                    ],
+                    getRules: (v, s, m) => {
+                        // Example usage
+                        if (v[0]) {
+                            // dms
+                        }
+                        if (v[1]) {
+                            // servers
+                        }
+                        if (v[2]) {
+                            // profiles
+                        }
+                    }
+                },
                 {
                     type: 'switch',
                     id: 'blockedMessage',
@@ -1725,9 +1767,16 @@ module.exports = class ChatButtonsBegone {
                 if (!(category.id in this.settings)) this.settings[category.id] = {};
 
                 for (let setting of category.settings) {
-                    if (!(setting.id in this.settings[category.id]) || this.settings[category.id][setting.id] == null) {
+                    if (setting.type === 'checkbox') {
+                        const savedValue = this.settings[category.id][setting.id];
+                        const defaultValue = setting.options.map((option) => option.checked);
+                        this.settings[category.id][setting.id] = Array.isArray(savedValue)
+                            ? setting.options.map((option, index) => (
+                                typeof savedValue[index] === 'boolean' ? savedValue[index] : option.checked
+                            ))
+                            : defaultValue;
+                    } else if (!(setting.id in this.settings[category.id]) || this.settings[category.id][setting.id] == null) {
                         if (!('defaultValue' in setting)) setting.defaultValue = false;
-
                         this.settings[category.id][setting.id] = setting.defaultValue;
                     }
                 }
@@ -1846,10 +1895,11 @@ module.exports = class ChatButtonsBegone {
                 { name: 'vcOnCallInvite', filter: this.api.Webpack.Filters.byKeys('root','videoControls') }, // VC On-Call Invite to Voice
                 { name: 'vcSetCustomStatus', filter: this.api.Webpack.Filters.byKeys('subtitle', 'linkBottom') }, // VC Server Channel Custom Status
                 { name: 'vcVibeButton', filter: this.api.Webpack.Filters.byKeys('setVibeButton', 'buttonWrapper') }, // VC Server Channel Vibe Button
+                { name: 'vcRTCWrapper', filter: this.api.Webpack.Filters.byKeys('rtcConnectionStatusWrapper') }, // VC Ping/Status Indicator/Wrapper
 
                 // Title Bar //
-                { name: 'vcRTCWrapper', filter: this.api.Webpack.Filters.byKeys('rtcConnectionStatusWrapper') }, // VC Ping/Status Indicator/Wrapper
                 { name: 'backForwardButtons', filter: this.api.Webpack.Filters.byKeys('backForwardButtons') }, // Back/Forward Buttons
+                { name: 'channelTab', filter: this.api.Webpack.Filters.byKeys('tabBar', 'newTabButton') }, // Back/Forward Buttons
                 { name: 'titleBarTrailing', filter: this.api.Webpack.Filters.byKeys('trailing', 'title') }, // Title Buttons
                 { name: 'upperToolbar', filter: this.api.Webpack.Filters.byKeys('upperContainer', 'toolbar', 'iconWrapper') }, // Toolbar Buttons
 
@@ -1953,6 +2003,20 @@ module.exports = class ChatButtonsBegone {
             #ChatButtonsBegone-empty {
                 padding-bottom: 1em;
             }
+            .ChatButtonsBegone-checkbox-group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem 1rem;
+            }
+            .ChatButtonsBegone-checkbox {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.5rem;
+                cursor: pointer;
+            }
+            .ChatButtonsBegone-checkbox > input:checked {
+                accent-color: var(--bd-brand);
+            }
         `;
         this.api.DOM.addStyle('ChatButtonsBegone-settings-panel', styles);
 
@@ -1996,6 +2060,10 @@ module.exports = class ChatButtonsBegone {
                 this.settings[category.id][subSetting.id] = defaultValue;
             }
 
+            const configuredCategory = settings.find((item) => item.id === category.id);
+            const configuredSetting = configuredCategory?.settings.find((item) => item.id === subSetting.id);
+            if (configuredSetting) configuredSetting.defaultValue = defaultValue;
+
             this.api.Data.save('settings', this.settings);
 
             if (category.id === 'core') return;
@@ -2009,7 +2077,7 @@ module.exports = class ChatButtonsBegone {
             let type;
             if (subSetting.type === 'switch') type = this.api.Components.SwitchInput;
             else if (subSetting.type === 'dropdown') type = this.api.Components.DropdownInput;
-            else {
+            else if (subSetting.type !== 'checkbox') {
                 this.api.Logger.warn(`Unknown setting type: ${subSetting.type}`);
                 return;
             }
@@ -2038,18 +2106,43 @@ module.exports = class ChatButtonsBegone {
                 saveSetting(category, subSetting, defaultValue);
             };
 
-            return this.api.React.createElement(this.api.Components.SettingItem, {
-                key: `settingcontainer-${category.id}-${subSetting.id}`,
-                name: subSetting.name,
-                note: subSetting.note,
-                inline: true,
-                children: this.api.React.createElement(type, {
+            let settingControl;
+            if (subSetting.type === 'checkbox') {
+                settingControl = this.api.React.createElement('div',
+                    { className: 'ChatButtonsBegone-checkbox-group' },
+                    subSetting.options.map((option, index) => this.api.React.createElement('label',
+                        {
+                            key: `${category.id}-${subSetting.id}-${option.id}`,
+                            className: 'ChatButtonsBegone-checkbox',
+                        },
+                        this.api.React.createElement('input', {
+                            type: 'checkbox',
+                            checked: subSetting.defaultValue[index] === true,
+                            onChange: event => {
+                                const nextValue = [...subSetting.defaultValue];
+                                nextValue[index] = event.target.checked;
+                                onChange(nextValue);
+                            },
+                        }),
+                        option.label,
+                    )),
+                );
+            } else {
+                settingControl = this.api.React.createElement(type, {
                     key: `setting-${category.id}-${subSetting.id}-${String(subSetting.defaultValue)}-${String(subSetting.disabled)}`,
                     defaultValue: subSetting.defaultValue,
                     disabled: subSetting.disabled,
                     options: subSetting.options,
                     onChange,
-                }),
+                });
+            }
+
+            return this.api.React.createElement(this.api.Components.SettingItem, {
+                key: `settingcontainer-${category.id}-${subSetting.id}`,
+                name: subSetting.name,
+                note: subSetting.note,
+                inline: true,
+                children: settingControl,
             });
         };
 
