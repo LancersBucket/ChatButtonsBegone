@@ -2014,6 +2014,9 @@ module.exports = class ChatButtonsBegone {
                 gap: 0.5rem;
                 cursor: pointer;
             }
+            .ChatButtonsBegone-checkbox > input:checked {
+                accent-color: var(--bd-brand);
+            }
         `;
         this.api.DOM.addStyle('ChatButtonsBegone-settings-panel', styles);
 
