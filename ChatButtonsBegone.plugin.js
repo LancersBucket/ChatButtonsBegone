@@ -808,6 +808,12 @@ const config = {
                                 selector: ':root',
                                 content: `--custom-app-top-bar-height: 32px;`,
                                 mods: [],
+                            },
+                            {
+                                type: 'patch',
+                                selector: '.{0}',
+                                content: `-webkit-app-region: unset;`,
+                                mods: [m.titleBarTrailing, 'leading' ],
                             }
                         ];
                     }
