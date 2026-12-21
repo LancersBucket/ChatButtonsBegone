@@ -1500,6 +1500,13 @@ const config = {
                     getRules: (v, s, m) => { if (v) return [ { selector: '.{0} > svg.{1}', mods: [ m.typingAnimDots, 'typingDots', m.typingAnimDots, 'ellipsis' ] } ]; },
                 },
                 {
+                    type: 'switch',
+                    id: 'nocustomTyping',
+                    name: 'Remove Chat/Typing Now Replacement Emojis',
+                    note: 'Removes the Replacement Emojis from the Now Typing area.',
+                    getRules: (v, s, m) => { if (v) return [ { selector: '.{0} .{1}', mods: [ m.typingNotice, 'typingIndicator', m.typingEmoji, 'emojiRow' ] } ]; },
+                },
+                {
                     type: 'dropdown',
                     id: 'tagsBotApp',
                     name: 'Remove APP/BOT Tags',
@@ -1926,6 +1933,8 @@ module.exports = class ChatButtonsBegone {
                 { name: 'userAreaIOChevron', filter: this.api.Webpack.Filters.byKeys('buttonChevron') }, // I/O Chevrons
                 { name: 'textAreaGradient', filter: this.api.Webpack.Filters.byKeys('messagesWrapper', 'chatGradient') }, // Chat Input Gradient
                 { name: 'typingAnimDots', filter: this.api.Webpack.Filters.byKeys('typing', 'typingDots') }, // Animated Typing Dots
+                { name: 'typingNotice', filter: this.api.Webpack.Filters.byKeys('chat', 'typingIndicator') }, // Animated Typing Dots
+                { name: 'typingEmoji', filter: this.api.Webpack.Filters.byKeys('emojiRow', 'pulse') }, // Animated Typing Dots
                 { name: 'tagsBot', filter: this.api.Webpack.Filters.byKeys('botTagRegular', 'botTagOP') }, // APP/BOT Tags
                 { name: 'badgeNew', filter: this.api.Webpack.Filters.byKeys('newMemberBadge') }, // New User Badge
                 { name: 'threadSuggestion', filter: this.api.Webpack.Filters.byKeys('threadSuggestionBar') }, // Thread Suggestions

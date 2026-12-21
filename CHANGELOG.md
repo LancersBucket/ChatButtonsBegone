@@ -2,6 +2,7 @@
 ## v5.1.1
 ### Added
 - Option to remove Channel Tabs (and Add Channel Button) from Titlebar [Title and Toolbar]
+- Option to remove custom/replacemnt Emoji's from custom "Now Typing" Indicator [Miscellaneous]
 
 ## v5.1.0
 ### Added
