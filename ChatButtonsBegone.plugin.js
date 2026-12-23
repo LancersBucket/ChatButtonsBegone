@@ -1261,11 +1261,16 @@ const config = {
                     name: 'Remove "Clips" from Status Menu',
                     note: 'Removes the "Clips" option from Profile Status menu.',
                     getRules: (v, s, m) => {
-                        if (v) return [
-                        { selector: '.{0} .{1}:has(svg path[d^="M15.74 5.74a.5.5 0 0 0 .54.7l5.01-.88a.5.5 0 0 0 .4-.58l-.26-1.47a3"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
-                        // Remove the Divider Gap from Status Select
-                        { selector: '.{0} .{1}:has(+ .{1} svg path[d^="M15.74 5.74a.5.5 0 0 0 .54.7l5.01-.88a.5.5 0 0 0 .4-.58l-.26-1.47a3"])::after', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
-                        ];
+                        let ret = []
+
+                        if (v && s.profileCustomizations.hideBadgesStatusMenu && s.profileCustomizations.hideOrbsProfileMenu) ret = ret.concat([{ selector: '.{0}:has(.{1} svg path[d^="M11.91 16.43a.66.66 0 0 0-.16.08 3.16 3.16 0 0 1-2.85.27"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] }])
+                        if (v) ret = ret.concat([
+                            { selector: '.{0} .{1}:has(svg path[d^="M15.74 5.74a.5.5 0 0 0 .54.7l5.01-.88a.5.5 0 0 0 .4-.58l-.26-1.47a3"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
+                            // Remove the Divider Gap from Status Select
+                            { selector: '.{0} .{1}:has(+ .{1} svg path[d^="M15.74 5.74a.5.5 0 0 0 .54.7l5.01-.88a.5.5 0 0 0 .4-.58l-.26-1.47a3"])::after', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
+                        ])
+                            
+                        return ret;
                     },
                 },
                 {
@@ -1274,6 +1279,7 @@ const config = {
                     name: 'Remove "Badges" from Status Menu',
                     note: 'Removes the "Badges" option from Profile Status menu.',
                     getRules: (v, s, m) => {
+                        
                         if (v) return [
                         { selector: '.{0} .{1}:has(svg path[d^="M11.91 16.43a.66.66 0 0 0-.16.08 3.16 3.16 0 0 1-2.85.27"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
                         // Remove the Divider Gap from Status Select
