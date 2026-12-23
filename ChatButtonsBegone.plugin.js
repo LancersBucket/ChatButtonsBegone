@@ -1279,7 +1279,6 @@ const config = {
                     name: 'Remove "Badges" from Status Menu',
                     note: 'Removes the "Badges" option from Profile Status menu.',
                     getRules: (v, s, m) => {
-                        
                         if (v) return [
                         { selector: '.{0} .{1}:has(svg path[d^="M11.91 16.43a.66.66 0 0 0-.16.08 3.16 3.16 0 0 1-2.85.27"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
                         // Remove the Divider Gap from Status Select
@@ -1465,6 +1464,8 @@ const config = {
                         { selector: '[href="//discord.com/snowsgiving"], [href="/activities"]' },
                         // Checkpoint Button
                         { selector: ':is(.{0}, .{1}) div:has(> svg > path[d^="M5.1 1a2.1 2.1 0 0 1 1.8 3.14h14.05c.84"])', mods: [ m.titleBarTrailing, 'trailing', m.upperToolbar, 'toolbar' ] },
+                        // Checkpoint Button (profile status view)
+                        { selector: '.{0}:has(.{1} svg path[d^="M5.1 1a2.1 2.1 0 0 1 1.8 3.14h14.05c.84 0 1.34.94.87"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
                         // Last Meadow Online
                         { selector: ':is(.{0}, .{1}) div:has(> svg > path[fill^="url(#uid_)"])', mods: [ m.titleBarTrailing, 'trailing', m.upperToolbar, 'toolbar' ] },
                         ];
