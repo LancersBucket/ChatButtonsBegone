@@ -3,6 +3,10 @@
 ### Added
 - Option to remove Channel Tabs (and Add Channel Button) from Titlebar [Title and Toolbar]
 - Option to remove custom/replacemnt Emoji's from custom "Now Typing" Indicator [Miscellaneous]
+- Remove Seasonal Events now also removes Checkpoint button in profile status menu [Miscellaneous]
+
+### Fixed
+- Having all Status Menu related options enabled (Remove "Clips" from Status Menu, Remove "Badges" from Status Menu, Remove "Orbs" from Status Menu) removes the extra empty box left over. If you still see it, enable 'Remove "Clips" from Status Menu' even if you don't have the option to get the effect.
 
 ## v5.1.0
 ### Added
