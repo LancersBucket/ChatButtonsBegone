@@ -1464,8 +1464,8 @@ const config = {
                         { selector: '[href="//discord.com/snowsgiving"], [href="/activities"]' },
                         // Checkpoint Button
                         { selector: ':is(.{0}, .{1}) div:has(> svg > path[d^="M5.1 1a2.1 2.1 0 0 1 1.8 3.14h14.05c.84"])', mods: [ m.titleBarTrailing, 'trailing', m.upperToolbar, 'toolbar' ] },
-                        // Checkpoint Button (profile status view)
-                        { selector: '.{0}:has(.{1} svg path[d^="M5.1 1a2.1 2.1 0 0 1 1.8 3.14h14.05c.84 0 1.34.94.87"])', mods: [ m.profileMenu, 'menuOverlay', m.profileMenu, 'menuItem' ] },
+                        // Checkpoint Button (profile popup)
+                        { selector: '[class^="card"]:has([class^="overlay"] svg path[d^="M5.1 1a2.1 2.1 0 0 1 1.8 3.14h14.05c.84 0 1.34.94.87"])'},
                         // Last Meadow Online
                         { selector: ':is(.{0}, .{1}) div:has(> svg > path[fill^="url(#uid_)"])', mods: [ m.titleBarTrailing, 'trailing', m.upperToolbar, 'toolbar' ] },
                         ];
