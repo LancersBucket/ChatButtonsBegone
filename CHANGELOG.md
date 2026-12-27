@@ -7,6 +7,7 @@
 
 ### Fixed
 - Having all Status Menu related options enabled (Remove "Clips" from Status Menu, Remove "Badges" from Status Menu, Remove "Orbs" from Status Menu) removes the extra empty box left over. If you still see it, enable 'Remove "Clips" from Status Menu' even if you don't have the option to get the effect.
+- Removing "Edit Profile" removes from Avatar Wrapper popout as well
 
 ## v5.1.0
 ### Added

@@ -1122,7 +1122,7 @@ const config = {
                     note: 'Removes Edit Profile from Self Profile popup.',
                     getRules: (v, s, m) => {
                         if (v) {
-                            const rules = [ { selector: '.user-profile-popout [class^="footer"]:has(button)' } ];
+                            const rules = [ { selector: '.user-profile-popout [class^="footer"]:has(button), .user-profile-popout .{0}', mods: [ m.profileMenu, 'editProfileButton' ] } ];
                             if (s.compatibility.newOldProfiles) rules.push({ selector: '.profileButtons > button:has(svg>path[d="m13.96 5.46 4.58 4.58a1 1 0 0 0 1.42 0l1.38-1.38a2 2 0 0 0 0-2.82l-3.18-3.18a2 2 0 0 0-2.82 0l-1.38 1.38a1 1 0 0 0 0 1.42ZM2.11 20.16l.73-4.22a3 3 0 0 1 .83-1.61l7.87-7.87a1 1 0 0 1 1.42 0l4.58 4.58a1 1 0 0 1 0 1.42l-7.87 7.87a3 3 0 0 1-1.6.83l-4.23.73a1.5 1.5 0 0 1-1.73-1.73Z"])' });
                             return rules;
                         }
